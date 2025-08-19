@@ -1,0 +1,18 @@
+config:
+  credentials: []
+  project_repos:
+    github.com/EOSC-synergy/sqaaas-tooling:
+      branch: main
+      repo: https://github.com/EOSC-synergy/sqaaas-tooling
+environment:
+  JPL_DOCKERFORCEBUILD: enabled
+  JPL_KEEPGOING: enabled
+sqa_criteria:
+  QC.FAIR:
+    repos:
+      this_repo:
+        commands:
+        - fair-eva.py --id 10.5281/zenodo.10814412 --plugin oai-pmh --repository https://zenodo.org/oai2d
+          --api-endpoint http://localhost:9090/v1.0/rda/rda_all --json
+        container: qc.fair_smelly-rust-sheepdog
+timeout: 5400
